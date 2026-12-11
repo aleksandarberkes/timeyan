@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>TIMEYAN · Dokument dizajna igre</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url(fonts/Fraunces.ttf); font-weight: 100 900; }
+@font-face { font-family: "Caveat"; src: url(fonts/Caveat.ttf); font-weight: 400 700; }
+@font-face { font-family: "Atkinson"; src: url(fonts/AtkinsonHyperlegible-Regular.ttf); }
+@font-face { font-family: "Atkinson"; src: url(fonts/AtkinsonHyperlegible-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "Atkinson"; src: url(fonts/AtkinsonHyperlegible-Italic.ttf); font-style: italic; }
+
+:root {
+  --g: #263c3c; --g2: #2e4747; --g3: #1d2f2f;
+  --gold: #b8995e; --gold2: #d9c193;
+  --cream: #f3eee3; --cream2: #c9d2cd;
+  --paper: #f5f1e8; --card: #ebe5d6; --line: #d8cfba;
+  --ink: #1f3332; --muted: #6b7a74;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; color: var(--ink); font-family: "Atkinson", sans-serif; font-size: 10pt; line-height: 1.5; }
+img { display: block; }
+.px { image-rendering: pixelated; }
+figure { margin: 0; }
+p { margin: 0 0 2.6mm; }
+.serif { font-family: "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 0; }
+.label { font-family: "Atkinson"; font-weight: 700; font-size: 7pt; letter-spacing: .18em; text-transform: uppercase; }
+
+/* ---------- page frame ---------- */
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden;
+  padding: 17mm 17mm 16mm; display: flex; flex-direction: column; break-after: page; background: var(--paper); }
+.page:last-child { break-after: auto; }
+.page.dark { background: var(--g); color: var(--cream); }
+.foot { position: absolute; left: 17mm; right: 17mm; bottom: 8mm; display: flex; justify-content: space-between; align-items: baseline;
+  font-family: "Atkinson"; font-weight: 700; font-size: 6.6pt; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.foot b { font-family: "Fraunces"; font-variation-settings: "SOFT" 100; font-weight: 700; font-size: 10pt; letter-spacing: 0; color: var(--gold); }
+.dark .foot { color: #8fa29c; }
+
+/* ---------- section header ---------- */
+.sec { display: flex; align-items: baseline; gap: 4mm; margin: 0 0 5mm; padding-bottom: 3mm; border-bottom: .35mm solid var(--gold); }
+.sec .num { font-family: "Fraunces"; font-variation-settings: "SOFT" 100, "opsz" 144; font-weight: 300; font-size: 26pt; line-height: 1; color: var(--gold); }
+.sec h2 { margin: 0; font-family: "Fraunces"; font-variation-settings: "SOFT" 100, "opsz" 144; font-weight: 900; font-size: 30pt; line-height: 1.05; letter-spacing: -.01em; }
+.dark .sec h2 { color: var(--cream); }
+h3 { font-family: "Fraunces"; font-variation-settings: "SOFT" 100; font-weight: 700; font-size: 13.5pt; margin: 0 0 2.5mm; line-height: 1.2; color: var(--ink); }
+.dark h3 { color: var(--gold2); }
+.kbd { font-family: "Atkinson"; font-weight: 700; font-size: 7.6pt; border: .3mm solid var(--ink); border-bottom-width: .6mm; border-radius: .8mm; padding: 0 1.4mm; background: #fff; white-space: nowrap; }
+
+/* ---------- page 1 · cover + concept ---------- */
+.mast-top { display: flex; justify-content: space-between; padding-bottom: 2.6mm; border-bottom: .35mm solid var(--gold);
+  font-family: "Atkinson"; font-weight: 700; font-size: 7.6pt; letter-spacing: .26em; color: var(--gold2); }
+.masthead { position: relative; padding: 19mm 0 13mm; border-bottom: .35mm solid var(--gold); }
+.wordmark { margin: 0; font-family: "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; font-weight: 900;
+  font-size: 100pt; line-height: .92; letter-spacing: -.025em; color: var(--cream); }
+.wordmark .dot { display: inline-block; width: 6.5mm; height: 6.5mm; background: var(--gold); margin-left: 1.5mm; vertical-align: baseline; }
+.masthead .script { margin: 3mm 0 0 22mm; font-family: "Caveat"; font-weight: 700; font-size: 27pt; line-height: 1; color: var(--gold2); transform: rotate(-3deg); transform-origin: left center; }
+.masthead .mascot { position: absolute; right: 2mm; bottom: 13mm; height: 52mm; width: auto; }
+
+.sec.mini { margin: 8mm 0 0; padding-bottom: 2.6mm; }
+.sec.mini h2 { font-size: 21pt; }
+.sec.mini .num { font-size: 19pt; }
+.concept { margin-top: 5mm; display: grid; grid-template-columns: 1fr 56mm; gap: 7mm; align-items: start; }
+.concept .lead { font-size: 11pt; line-height: 1.55; color: var(--cream); }
+.concept .lead b { color: var(--gold2); }
+.goal { border: .35mm solid var(--gold); padding: 4mm 4.5mm 4.2mm; position: relative; }
+.goal::after { content: ""; position: absolute; inset: 1.2mm; border: .2mm solid rgba(184,153,94,.45); }
+.goal small { display: block; font-family: "Atkinson"; font-weight: 700; font-size: 7pt; letter-spacing: .2em; color: var(--gold); margin-bottom: 1.2mm; }
+.goal p { margin: 0; font-family: "Fraunces"; font-variation-settings: "SOFT" 100; font-weight: 700; font-size: 14.5pt; line-height: 1.25; color: var(--cream); }
+
+.beats { margin-top: 6mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.beats div { border: .3mm solid rgba(243,238,227,.32); padding: 4mm 4mm 3.6mm; background: rgba(0,0,0,.1); }
+.beats em { font-style: normal; display: inline-flex; align-items: center; justify-content: center; width: 6.2mm; height: 6.2mm; border-radius: 1.2mm;
+  background: var(--gold); color: var(--g); font-family: "Atkinson"; font-weight: 700; font-size: 9.5pt; margin-right: 2.2mm; vertical-align: 1px; }
+.beats b { font-family: "Fraunces"; font-variation-settings: "SOFT" 100; font-weight: 800; font-size: 15pt; color: var(--cream); }
+.beats span { display: block; margin-top: 2mm; font-size: 9.2pt; line-height: 1.45; color: var(--cream2); }
+
+.menu { margin-top: 6mm; display: flex; align-items: center; gap: 5mm; padding: 3mm 4mm; border-top: .3mm solid var(--gold); border-bottom: .3mm solid var(--gold); }
+.menu > small { font-size: 8.4pt; color: var(--cream2); line-height: 1.35; width: 20mm; }
+.menu > small b { display: block; font-family: "Caveat"; font-weight: 700; font-size: 24pt; line-height: .95; color: var(--gold2); margin-bottom: .5mm; }
+.menu .items { display: flex; gap: 2.5mm; flex: 1; justify-content: space-between; }
+.menu figure { text-align: center; }
+.menu img { width: 11mm; height: 11mm; margin: 0 auto 1mm; }
+.menu figcaption { font-size: 7.6pt; color: var(--cream2); }
+.menu .split { width: .3mm; align-self: stretch; background: rgba(184,153,94,.5); }
+
+.meta { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); border-top: .3mm solid rgba(243,238,227,.3); }
+.meta div { padding: 2.8mm 0 2.6mm; border-bottom: .2mm solid rgba(243,238,227,.16); }
+.meta b { display: block; font-family: "Atkinson"; font-weight: 700; font-size: 6.8pt; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.meta span { font-size: 10.2pt; }
+.author { margin-top: 5mm; display: flex; justify-content: space-between; font-size: 9.5pt; color: var(--cream2); }
+.author .fill { border-bottom: .3mm dashed var(--gold); padding: 0 12mm 0 1mm; color: var(--cream); }
+
+/* ---------- page 2 · flow ---------- */
+.flow { display: flex; flex-wrap: wrap; align-items: center; margin: 0 0 6mm; }
+.flow span { font-family: "Atkinson"; font-weight: 700; font-size: 8.4pt; letter-spacing: .04em;
+  padding: 1.2mm 2.8mm; border: .3mm solid var(--ink); border-radius: 1mm; white-space: nowrap; }
+.flow span.hot { background: var(--g); border-color: var(--g); color: var(--gold2); }
+.flow i { width: 7mm; height: 0; position: relative; border-top: .3mm solid var(--gold); }
+.flow i::after { content: ""; position: absolute; right: -1px; top: -2.4px; border-left: 4px solid var(--gold);
+  border-top: 2.4px solid transparent; border-bottom: 2.4px solid transparent; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm 4mm; margin: 5mm 0 6mm; }
+.step { border: .3mm solid var(--ink); background: #fbf9f4; padding: 4.2mm 3.6mm 3.2mm; position: relative; }
+.step .n { position: absolute; top: -3.3mm; left: 3.2mm; width: 6.6mm; height: 6.6mm; border-radius: 1.2mm; display: flex; align-items: center; justify-content: center;
+  background: var(--g); color: var(--gold2); font-family: "Atkinson"; font-weight: 700; font-size: 9.5pt; }
+.step h4 { margin: .6mm 0 .8mm; font-family: "Fraunces"; font-variation-settings: "SOFT" 100; font-weight: 800; font-size: 12.5pt; line-height: 1.2; }
+.step p { margin: 0; font-size: 8.9pt; line-height: 1.42; }
+.step.last { background: var(--g); border-color: var(--g); color: var(--cream); }
+.step.last .n { background: var(--gold); color: var(--g); }
+.step.last h4 { color: var(--gold2); }
+
+.shot { border: .3mm solid var(--ink); outline: .3mm solid var(--gold); outline-offset: 1.2mm; margin: 1.5mm; }
+.shot img { width: 100%; }
+.cap { font-size: 8.6pt; color: var(--muted); margin-top: 3mm; line-height: 1.4; }
+.cap b { color: var(--ink); }
+
+.timeline { margin-top: 5mm; }
+.tl-ticks, .tl-labels, .tl-bar { display: grid; grid-template-columns: 20fr 25fr 25fr 30fr; }
+.tl-ticks span { font-family: "Atkinson"; font-weight: 700; font-size: 8.4pt; color: var(--ink); }
+.tl-ticks span:last-child { display: flex; justify-content: space-between; }
+.tl-ticks em { font-style: normal; }
+.tl-bar { height: 3.6mm; border: .3mm solid var(--ink); margin: 1mm 0 1.8mm; }
+.tl-bar i:nth-child(1) { background: #7fa37f; } .tl-bar i:nth-child(2) { background: #cfae62; }
+.tl-bar i:nth-child(3) { background: #c47b4b; } .tl-bar i:nth-child(4) { background: #9e3f37; }
+.tl-bar i + i { border-left: .3mm solid var(--ink); }
+.tl-labels div { padding-right: 2mm; }
+.tl-labels b { font-family: "Fraunces"; font-variation-settings: "SOFT" 100; font-weight: 800; font-size: 12pt; display: block; line-height: 1.25; }
+.tl-labels span { font-size: 8.4pt; color: var(--muted); }
+
+/* ---------- page 3 · art ---------- */
+.style { font-size: 10pt; color: var(--cream2); margin: 0 0 5mm; }
+.mosaic { display: grid; grid-template-columns: 117mm 1fr; gap: 4mm; }
+.mosaic .side { display: grid; grid-template-rows: 1fr 1fr; gap: 4mm; }
+.frame { border: .35mm solid var(--gold); background: #000; position: relative; }
+.frame img { width: 100%; }
+.frame figcaption { position: absolute; left: 0; bottom: 0; font-family: "Atkinson"; font-weight: 700; font-size: 7pt; letter-spacing: .12em; text-transform: uppercase;
+  background: var(--gold); color: var(--g); padding: .5mm 2.2mm; }
+
+.row { margin-top: 8mm; }
+.row h3 { display: flex; align-items: baseline; gap: 3mm; }
+.row h3 small { font-family: "Atkinson"; font-weight: 400; font-size: 8.6pt; color: var(--cream2); }
+.strip { display: flex; align-items: flex-end; justify-content: space-between; padding: 3mm 4mm 2.4mm;
+  background: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.1) 78%, rgba(184,153,94,.2) 78%);
+  border: .3mm solid rgba(184,153,94,.55); }
+.strip figure { text-align: center; }
+.strip img { margin: 0 auto; }
+.strip figcaption { font-size: 7.8pt; color: var(--cream2); margin-top: 1.4mm; line-height: 1.25; }
+.strip figcaption b { display: block; color: var(--cream); font-size: 8.4pt; }
+.cast img { height: 29mm; width: auto; }
+.anim img { height: 22mm; width: auto; }
+.anim .gap { width: .3mm; align-self: stretch; background: rgba(184,153,94,.45); margin: 0 1mm; }
+.duo { display: grid; grid-template-columns: 1fr 1.25fr; gap: 5mm; margin-top: 8mm; align-items: stretch; }
+.duo > div { display: flex; flex-direction: column; }
+.emotes { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 3mm 3mm 2mm;
+  border: .3mm solid rgba(184,153,94,.55); background: rgba(0,0,0,.1); }
+.emotes figure { text-align: center; }
+.emotes img { height: 12mm; width: auto; margin: 0 auto; }
+.emotes figcaption { font-size: 7.2pt; color: var(--cream2); margin-top: 1mm; }
+.props { border: .3mm solid rgba(184,153,94,.55); }
+.props img { width: 100%; }
+
+/* ---------- page 4 · details ---------- */
+.intro { font-size: 10pt; margin: 0 0 3mm; max-width: 165mm; }
+table.guests { width: 100%; border-collapse: collapse; font-size: 9pt; margin-bottom: 5mm; }
+.guests th { text-align: left; font-family: "Atkinson"; font-weight: 700; font-size: 6.8pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+  border-bottom: .35mm solid var(--ink); padding: 1.4mm 2mm; }
+.guests td { border-bottom: .2mm solid var(--line); padding: .7mm 2mm; vertical-align: middle; }
+.guests td.spr { width: 11mm; padding: .8mm 1mm .8mm 2mm; }
+.guests td.spr img { height: 9mm; width: auto; }
+.guests td.name { font-family: "Fraunces"; font-variation-settings: "SOFT" 100; font-weight: 800; font-size: 11pt; width: 32mm; }
+.guests td.m { width: 24mm; }
+.meter { display: inline-flex; gap: .8mm; vertical-align: middle; }
+.meter i { width: 2.6mm; height: 2.6mm; border: .25mm solid var(--g); }
+.meter i.on { background: var(--g); }
+.guests td.m small { display: block; font-size: 7.4pt; color: var(--muted); margin-top: .4mm; }
+
+.moods { display: grid; grid-template-columns: repeat(5, 1fr); border: .3mm solid var(--ink); }
+.moods div { padding: 2.6mm 2.2mm 1.8mm; display: grid; grid-template-columns: 8mm 1fr; column-gap: 2mm; align-items: center; position: relative; }
+.moods div + div { border-left: .3mm solid var(--ink); }
+.moods div::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.3mm; }
+.moods .m1::before { background: #7fa37f; } .moods .m2::before { background: #cfae62; } .moods .m3::before { background: #c47b4b; }
+.moods .m4::before { background: #9e3f37; } .moods .m5::before { background: #4b3a36; }
+.moods img { grid-row: span 2; height: 8mm; width: auto; margin-top: 1mm; }
+.moods b { font-family: "Fraunces"; font-variation-settings: "SOFT" 100; font-weight: 800; font-size: 10.5pt; line-height: 1.15; margin-top: 1mm; }
+.moods span { font-size: 7.8pt; color: var(--muted); line-height: 1.25; }
+.moods-cap { font-size: 8.4pt; color: var(--muted); margin: 0 0 1.6mm; }
+.tips { display: flex; flex-wrap: wrap; gap: 1.6mm; align-items: center; margin: 2.6mm 0 5mm; font-size: 8.6pt; }
+.tips > b { font-family: "Fraunces"; font-variation-settings: "SOFT" 100; font-weight: 700; font-size: 10.5pt; margin-right: 1.5mm; }
+.tips span { padding: .6mm 2.4mm; border-radius: 1mm; background: #e3ebe5; color: var(--ink); }
+.tips span.neg { background: #f1dcd5; }
+.tips em { font-style: normal; font-weight: 700; }
+
+.screens { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 4mm; margin-bottom: 5mm; align-items: start; }
+.screens .frame { border-color: var(--ink); outline: .3mm solid var(--gold); outline-offset: .9mm; margin: 1mm; }
+.screens .frame figcaption { background: var(--g); color: var(--gold2); }
+.screens ol { margin: 0; padding: 0; list-style: none; counter-reset: sc; font-size: 8.6pt; line-height: 1.32; }
+.screens li { counter-increment: sc; padding-left: 6mm; position: relative; margin-bottom: 1mm; white-space: nowrap; }
+.screens li::before { content: counter(sc); position: absolute; left: 0; top: .2mm; width: 4.2mm; height: 4.2mm; border-radius: .8mm; background: var(--g); color: var(--gold2);
+  font-weight: 700; font-size: 7.4pt; display: flex; align-items: center; justify-content: center; }
+.screens li b { font-weight: 700; }
+
+.sound { display: grid; grid-template-columns: 1fr 1.1fr; gap: 7mm; }
+.sound p { font-size: 8.8pt; line-height: 1.42; margin-bottom: 2.4mm; }
+.levels div { display: grid; grid-template-columns: 19mm 1fr; gap: 2.5mm; align-items: center; font-size: 8.2pt; margin-bottom: 1.2mm; }
+.levels b { font-family: "Fraunces"; font-variation-settings: "SOFT" 100; font-weight: 800; font-size: 9.8pt; }
+.levels .bar { height: 4.4mm; background: #e3ebe5; position: relative; }
+.levels .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--gold); }
+.levels .bar span { position: relative; padding-left: 2mm; line-height: 4.4mm; color: var(--ink); }
+table.fx { width: 100%; border-collapse: collapse; font-size: 8.3pt; }
+.fx td { border-bottom: .2mm solid var(--line); padding: .55mm 1.5mm; line-height: 1.3; vertical-align: top; }
+.fx td:first-child { font-weight: 700; width: 40%; }
+.fx tr:first-child td { border-top: .35mm solid var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- ============================================== PAGE 1 · KONCEPT -->
+<div class="page dark">
+  <div class="mast-top"><span>DOKUMENT DIZAJNA IGRE</span><span>2026</span></div>
+  <div class="masthead">
+    <h1 class="wordmark">Timeyan<span class="dot"></span></h1>
+    <div class="script">Zapamti porudžbinu. Preživi smenu.</div>
+    <img class="mascot px" src="img/server_carry_beer.png" alt="">
+  </div>
+
+  <div class="sec mini"><span class="num">01</span><h2>Koncept</h2></div>
+  <div class="concept">
+    <div class="lead">
+      <p><b>Timeyan</b> je 2D pixel-art igra upravljanja vremenom. Igraš kao jedini konobar u malom kvartovskom
+        baru tokom jedne smene od <b>6 minuta</b>.</p>
+      <p style="margin:0">Gosti ulaze, sedaju za stolove i kažu šta žele, ali <b>nemaš blokčić</b>. Porudžbinu moraš da
+        zapamtiš, ukucaš na kasi i doneseš pravu hranu i piće za pravi sto pre nego što gostima ponestane strpljenja.</p>
+    </div>
+    <div class="goal">
+      <small>CILJ IGRE</small>
+      <p>Zaradi što veći bakšiš do kraja smene.</p>
+    </div>
+  </div>
+
+  <div class="beats">
+    <div><em>1</em><b>Slušaj</b><span>Gost izgovori porudžbinu, a oblačić nestaje za par sekundi.</span></div>
+    <div><em>2</em><b>Zapamti</b><span>Na kasi uneseš ono što misliš da je naručeno, samo po sećanju.</span></div>
+    <div><em>3</em><b>Posluži</b><span>Pokupiš hranu i piće i odneseš ih na pravi sto. Brže i tačnije znači veći bakšiš.</span></div>
+  </div>
+
+  <div class="menu">
+    <small><b>Meni</b>3 jela<br>4 pića</small>
+    <div class="items">
+      <figure><img class="px" src="img/item_fries.png" alt=""><figcaption>Pomfrit</figcaption></figure>
+      <figure><img class="px" src="img/item_sandwich.png" alt=""><figcaption>Sendvič</figcaption></figure>
+      <figure><img class="px" src="img/item_burger.png" alt=""><figcaption>Burger</figcaption></figure>
+      <span class="split"></span>
+      <figure><img class="px" src="img/item_water.png" alt=""><figcaption>Voda</figcaption></figure>
+      <figure><img class="px" src="img/item_soda.png" alt=""><figcaption>Sok</figcaption></figure>
+      <figure><img class="px" src="img/item_coffee.png" alt=""><figcaption>Kafa</figcaption></figure>
+      <figure><img class="px" src="img/item_beer.png" alt=""><figcaption>Pivo</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="meta">
+    <div><b>Žanr</b><span>Time-management, arkadna</span></div>
+    <div><b>Platforma</b><span>PC · Unity 2D</span></div>
+    <div><b>Kontrole</b><span>WASD · E akcija · Esc</span></div>
+    <div><b>Jedna smena</b><span>6 minuta, 4 stola</span></div>
+    <div><b>Muzika</b><span>Topli bar džez / lo-fi</span></div>
+    <div><b>Zvučni efekti</b><span>Retro 8-bit</span></div>
+  </div>
+  <div class="author">
+    <div>Autor: <span class="fill">Ime i prezime</span></div>
+    <div>Broj indeksa: <span class="fill">______</span></div>
+    <div>Decembar 2026.</div>
+  </div>
+</div>
+
+<!-- ============================================== PAGE 2 · TOK IGRE -->
+<div class="page">
+  <div class="sec"><span class="num">02</span><h2>Tok igre</h2></div>
+
+  <div class="flow">
+    <span>Početni ekran</span><i></i><span class="hot">Smena · 6 min</span><i></i><span>Izveštaj o smeni</span><i></i><span>Nova smena ili meni</span>
+  </div>
+
+  <h3>Jedan krug posluživanja</h3>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><h4>Gost ulazi</h4>
+      <p>Gost uđe i sedne za slobodan sto. Iznad glave mu se pojavi znak da želi da naruči.</p></div>
+    <div class="step"><span class="n">2</span><h4>Uzmi porudžbinu</h4>
+      <p>Priđeš stolu i pritisneš <span class="kbd">E</span>. Gost kaže šta želi, a oblačić posle par sekundi nestane.</p></div>
+    <div class="step"><span class="n">3</span><h4>Ukucaj na kasi</h4>
+      <p>Izabereš sto, jelo i piće, i to samo po sećanju jer blokčića nema.</p></div>
+    <div class="step"><span class="n">4</span><h4>Pokupi</h4>
+      <p>Hrana stiže na kuhinjski pult, a piće na šank. U rukama nosiš najviše dve stvari.</p></div>
+    <div class="step"><span class="n">5</span><h4>Posluži</h4>
+      <p>Odneseš na pravi sto. Pogrešna stvar ili pogrešan sto naljuti gosta.</p></div>
+    <div class="step last"><span class="n">6</span><h4>Bakšiš</h4>
+      <p>Gost pojede, plati i ode. Bakšiš zavisi od brzine, tačnosti i od toga koji je tip gosta.</p></div>
+  </div>
+
+  <div class="shot"><img class="px" src="img/gameplay.png" alt="Smena u toku"></div>
+  <p class="cap"><b>Smena u toku.</b> Gore su sat, broj gostiju koji čekaju i zarada. Levo je kuhinjski pult (hrana),
+    u sredini kasa, desno šank (piće). Dole se vidi šta konobar nosi u rukama.</p>
+
+  <div class="timeline">
+    <h3>Smena postaje sve teža</h3>
+    <div class="tl-ticks"><span>0:00</span><span>1:12</span><span>2:42</span><span><em>4:12</em><em>6:00</em></span></div>
+    <div class="tl-bar"><i></i><i></i><i></i><i></i></div>
+    <div class="tl-labels">
+      <div><b>Mirno</b><span>gost na ~25 s</span></div>
+      <div><b>Sve življe</b><span>gost na ~19 s</span></div>
+      <div><b>Gužva</b><span>gost na ~15 s</span></div>
+      <div><b>Špic</b><span>gost na ~13 s, pa izveštaj</span></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>TIMEYAN · DOKUMENT DIZAJNA IGRE</span><b>2</b></div>
+</div>
+
+<!-- ============================================== PAGE 3 · ART -->
+<div class="page dark">
+  <div class="sec"><span class="num">03</span><h2>Izgled igre</h2></div>
+  <p class="style">Pixel art u rezoluciji 320×180 sa pogledom odozgo. Toplo drvo i ćilibar na tamnozelenoj
+    pozadini, sa zlatnim akcentima. Svi likovi i ekrani ispod su konceptualni crteži igre.</p>
+
+  <div class="mosaic">
+    <figure class="frame"><img class="px" src="img/title.png" alt=""><figcaption>Početni ekran</figcaption></figure>
+    <div class="side">
+      <figure class="frame"><img class="px" src="img/register.png" alt=""><figcaption>Kasa</figcaption></figure>
+      <figure class="frame"><img class="px" src="img/results.png" alt=""><figcaption>Izveštaj o smeni</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="row">
+    <h3>Likovi <small>konobar (glavni lik) i pet tipova gostiju</small></h3>
+    <div class="strip cast">
+      <figure><img class="px" src="img/char_server.png" alt=""><figcaption><b>Konobar</b>glavni lik</figcaption></figure>
+      <figure><img class="px" src="img/char_student.png" alt=""><figcaption><b>Student</b>mali bakšiš</figcaption></figure>
+      <figure><img class="px" src="img/char_regular.png" alt=""><figcaption><b>Stalni gost</b>opušten</figcaption></figure>
+      <figure><img class="px" src="img/char_business.png" alt=""><figcaption><b>Poslovni gost</b>nestrpljiv</figcaption></figure>
+      <figure><img class="px" src="img/char_quiet.png" alt=""><figcaption><b>Tihi gost</b>suptilan</figcaption></figure>
+      <figure><img class="px" src="img/char_party.png" alt=""><figcaption><b>Slavljenik</b>ekspresivan</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="row">
+    <h3>Animacije <small>hod konobara, nošenje i raspoloženje gosta</small></h3>
+    <div class="strip anim">
+      <figure><img class="px" src="img/server_down_1.png" alt=""><figcaption>dole</figcaption></figure>
+      <figure><img class="px" src="img/server_side_1.png" alt=""><figcaption>bočno</figcaption></figure>
+      <figure><img class="px" src="img/server_up_0.png" alt=""><figcaption>gore</figcaption></figure>
+      <figure><img class="px" src="img/server_carry_beer.png" alt=""><figcaption>nosi piće</figcaption></figure>
+      <figure><img class="px" src="img/server_carry_plate.png" alt=""><figcaption>nosi hranu</figcaption></figure>
+      <span class="gap"></span>
+      <figure><img class="px" src="img/char_business_happy.png" alt=""><figcaption>srećan</figcaption></figure>
+      <figure><img class="px" src="img/char_business.png" alt=""><figcaption>čeka</figcaption></figure>
+      <figure><img class="px" src="img/char_business_angry.png" alt=""><figcaption>ljut</figcaption></figure>
+      <figure><img class="px" src="img/char_business_leaving.png" alt=""><figcaption>odlazi</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="duo">
+    <div>
+      <h3>Emotikoni</h3>
+      <div class="emotes">
+        <figure><img class="px" src="img/emote_dots.png" alt=""><figcaption>naručuje</figcaption></figure>
+        <figure><img class="px" src="img/emote_clock.png" alt=""><figcaption>čeka</figcaption></figure>
+        <figure><img class="px" src="img/emote_bang.png" alt=""><figcaption>ljut</figcaption></figure>
+        <figure><img class="px" src="img/emote_heart.png" alt=""><figcaption>srećan</figcaption></figure>
+        <figure><img class="px" src="img/emote_coin.png" alt=""><figcaption>bakšiš</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <h3>Predmeti u baru</h3>
+      <div class="props"><img class="px" src="img/props.png" alt=""></div>
+    </div>
+  </div>
+  <div class="foot"><span>TIMEYAN · DOKUMENT DIZAJNA IGRE</span><b>3</b></div>
+</div>
+
+<!-- ============================================== PAGE 4 · GOSTI, EKRANI, ZVUK -->
+<div class="page">
+  <div class="sec"><span class="num">04</span><h2>Gosti, ekrani i zvuk</h2></div>
+
+  <h3>Gosti umesto neprijatelja</h3>
+  <p class="intro">Timeyan nema klasične neprijatelje. Protivnik je <b>vreme</b>: svaki gost ima strpljenje koje opada dok čeka,
+    posebno za hranu i posebno za piće. Svaki tip gosta ima drugačije strpljenje i bakšiš.</p>
+  <table class="guests">
+    <thead><tr><th></th><th>Gost</th><th>Strpljenje</th><th>Bakšiš</th><th>Ponašanje</th></tr></thead>
+    <tbody>
+      <tr><td class="spr"><img class="px" src="img/char_student.png" alt=""></td><td class="name">Student</td>
+        <td class="m"><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td><td class="m"><span class="meter"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></td><td>Prijatan, pazi na novac.</td></tr>
+      <tr><td class="spr"><img class="px" src="img/char_regular.png" alt=""></td><td class="name">Stalni gost</td>
+        <td class="m"><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td><td class="m"><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td><td>Opušten, najlakši za početak.</td></tr>
+      <tr><td class="spr"><img class="px" src="img/char_business.png" alt=""></td><td class="name">Poslovni gost</td>
+        <td class="m"><span class="meter"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></td><td class="m"><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td>Želi brzinu, najbrže se naljuti.</td></tr>
+      <tr><td class="spr"><img class="px" src="img/char_quiet.png" alt=""></td><td class="name">Tihi gost</td>
+        <td class="m"><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td><td class="m"><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td><td>Jedva pokazuje kako se oseća.</td></tr>
+      <tr><td class="spr"><img class="px" src="img/char_party.png" alt=""></td><td class="name">Slavljenik</td>
+        <td class="m"><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td><td class="m"><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td><td>Glasan, darežljiv kad je srećan.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Raspoloženje gosta</h3>
+  <p class="moods-cap">Kako gost troši strpljenje, emotikon iznad glave pokazuje kako se oseća:</p>
+  <div class="moods">
+    <div class="m1"><img class="px" src="img/emote_note.png" alt=""><b>Miran</b><span>opušteno čeka</span></div>
+    <div class="m2"><img class="px" src="img/emote_clock.png" alt=""><b>Nestrpljiv</b><span>gleda na sat</span></div>
+    <div class="m3"><img class="px" src="img/emote_vein.png" alt=""><b>Iznerviran</b><span>lupka nogom</span></div>
+    <div class="m4"><img class="px" src="img/emote_bang.png" alt=""><b>Ljut</b><span>poslednje upozorenje</span></div>
+    <div class="m5"><img class="px" src="img/emote_door.png" alt=""><b>Odlazi</b><span>bez bakšiša</span></div>
+  </div>
+  <div class="tips">
+    <b>Bakšiš:</b>
+    <span><em>+</em> brza usluga</span><span><em>+</em> tačna porudžbina</span><span><em>+</em> bogatiji gost</span>
+    <span class="neg"><em>−</em> pogrešna stvar ili sto</span><span class="neg"><em>−</em> dugo čekanje</span>
+  </div>
+
+  <h3>Ekrani igre</h3>
+  <div class="screens">
+    <figure class="frame"><img class="px" src="img/settings.png" alt=""><figcaption>Podešavanja</figcaption></figure>
+    <figure class="frame"><img class="px" src="img/pause.png" alt=""><figcaption>Pauza</figcaption></figure>
+    <ol>
+      <li><b>Početni ekran:</b> start, podešavanja, izlaz</li>
+      <li><b>Smena:</b> glavni deo igre, 6 minuta</li>
+      <li><b>Kasa:</b> unos porudžbine po sećanju</li>
+      <li><b>Pauza:</b> sva vremena stoje</li>
+      <li><b>Podešavanja:</b> zvuk i trajanje oblačića</li>
+      <li><b>Izveštaj:</b> bakšiš, greške i ocena smene</li>
+    </ol>
+  </div>
+
+  <div class="sound">
+    <div>
+      <h3>Muzika</h3>
+      <p>Topla bar muzika: lo-fi džez sa klavirom i kontrabasom. Što više gostiju čeka, to je
+        aranžman puniji, ali nikad mračan ni haotičan.</p>
+      <div class="levels">
+        <div><b>Mirno</b><span class="bar"><i style="width:25%"></i><span>klavir i bas</span></span></div>
+        <div><b>Sve življe</b><span class="bar"><i style="width:50%"></i><span>+ tihi bubnjevi</span></span></div>
+        <div><b>Gužva</b><span class="bar"><i style="width:75%"></i><span>+ jači ritam i gitara</span></span></div>
+        <div><b>Špic</b><span class="bar"><i style="width:100%"></i><span>pun aranžman, duvači</span></span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Zvučni efekti <span style="font-family:Atkinson;font-weight:400;font-size:8.6pt;color:var(--muted)">retro 8-bit</span></h3>
+      <table class="fx">
+        <tr><td>Gost ulazi</td><td>zvonce na vratima</td></tr>
+        <tr><td>Gost naručuje</td><td>kratak „blip” oblačića</td></tr>
+        <tr><td>Kasa</td><td>pištanje tastera, „ding” za potvrdu</td></tr>
+        <tr><td>Hrana / piće spremni</td><td>zvonce na pultu</td></tr>
+        <tr><td>Tačno posluženje</td><td>veseo „pling”</td></tr>
+        <tr><td>Pogrešna stvar</td><td>kratko „bzzt”</td></tr>
+        <tr><td>Bakšiš</td><td>zveckanje novčića</td></tr>
+        <tr><td>Ljut gost odlazi</td><td>gunđanje i zalupljena vrata</td></tr>
+        <tr><td>Kraj smene</td><td>veliko zvono iznad šanka</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>TIMEYAN · DOKUMENT DIZAJNA IGRE</span><b>4</b></div>
+</div>
+
+</body>
+</html>
