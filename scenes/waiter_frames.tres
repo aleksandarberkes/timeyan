@@ -1,0 +1,82 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" uid="uid://ccv2dq5781upd" path="res://assets/art/characters/server/down_0.png" id="1_down_0"]
+[ext_resource type="Texture2D" uid="uid://d0nnxrms6afas" path="res://assets/art/characters/server/up_0.png" id="2_up_0"]
+[ext_resource type="Texture2D" uid="uid://bi8xcde6k2uew" path="res://assets/art/characters/server/side_0.png" id="3_side_0"]
+[ext_resource type="Texture2D" uid="uid://dnwmem74d8hmw" path="res://assets/art/characters/server/down_1.png" id="4_down_1"]
+[ext_resource type="Texture2D" uid="uid://fxcytgsd2pl3" path="res://assets/art/characters/server/down_2.png" id="5_down_2"]
+[ext_resource type="Texture2D" uid="uid://d656g3befc74" path="res://assets/art/characters/server/up_1.png" id="6_up_1"]
+[ext_resource type="Texture2D" uid="uid://cjkmicjesbgxx" path="res://assets/art/characters/server/side_1.png" id="7_side_1"]
+[ext_resource type="Texture2D" uid="uid://do5mficryh72r" path="res://assets/art/characters/server/side_2.png" id="8_side_2"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_down_0")
+}],
+"loop": true,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_up_0")
+}],
+"loop": true,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_side_0")
+}],
+"loop": true,
+"name": &"idle_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_down_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_down_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_down_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_down_0")
+}],
+"loop": true,
+"name": &"walk_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_up_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_up_1")
+}],
+"loop": true,
+"name": &"walk_up",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_side_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_side_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_side_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_side_0")
+}],
+"loop": true,
+"name": &"walk_side",
+"speed": 8.0
+}]
