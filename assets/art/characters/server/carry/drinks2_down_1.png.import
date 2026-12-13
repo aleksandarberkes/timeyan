@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ol5jwgam1u8a"
-path="res://.godot/imported/bar_tiles.png-a9ccd78bd72d19f0913defb4a7139515.ctex"
+uid="uid://cu5yq8r60j6te"
+path="res://.godot/imported/drinks2_down_1.png-4d1042bb440ec9c80e02d47ff7ec55a8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/tiles/bar_tiles.png"
-dest_files=["res://.godot/imported/bar_tiles.png-a9ccd78bd72d19f0913defb4a7139515.ctex"]
+source_file="res://assets/art/characters/server/carry/drinks2_down_1.png"
+dest_files=["res://.godot/imported/drinks2_down_1.png-4d1042bb440ec9c80e02d47ff7ec55a8.ctex"]
 
 [params]
 

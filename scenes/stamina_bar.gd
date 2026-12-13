@@ -6,9 +6,9 @@ extends Node2D
 ## After it was run down to empty it turns dark yellow until it can be used again.
 
 ## Width of the yellow part when full, in pixels.
-@export var width := 80
+@export var width := 160
 ## Height of the yellow part, in pixels.
-@export var height := 3
+@export var height := 6
 @export var fill_color := Color("f5d04a")
 @export var back_color := Color("111c1b")
 ## Colour while locked (after running it empty).

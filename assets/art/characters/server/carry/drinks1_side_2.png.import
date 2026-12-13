@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://da6gbh07pb8b6"
-path="res://.godot/imported/carry_plate.png-95aa82589a07f417f7c21d28c24d8748.ctex"
+uid="uid://dei03r3m6leej"
+path="res://.godot/imported/drinks1_side_2.png-3afefa9c8f5fb146c09e1b88be30cef2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/characters/server/carry_plate.png"
-dest_files=["res://.godot/imported/carry_plate.png-95aa82589a07f417f7c21d28c24d8748.ctex"]
+source_file="res://assets/art/characters/server/carry/drinks1_side_2.png"
+dest_files=["res://.godot/imported/drinks1_side_2.png-3afefa9c8f5fb146c09e1b88be30cef2.ctex"]
 
 [params]
 

@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://bn22o5qah07x1" path="res://scenes/stamina_bar.gd" id="2_stamina"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5yc78"]
-size = Vector2(10, 6)
+size = Vector2(20, 12)
 
 [node name="Player" type="CharacterBody2D" unique_id=1848167832]
 motion_mode = 1
@@ -14,20 +14,20 @@ script = ExtResource("1_g2els")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=257365243]
 sprite_frames = ExtResource("1_3vyb7")
 animation = &"idle_down"
-offset = Vector2(0, -14)
+offset = Vector2(0, -32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=260160001]
-position = Vector2(0, -3)
+position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_5yc78")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=372250840]
-limit_left = -16
-limit_top = -48
-limit_right = 560
-limit_bottom = 288
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 832
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
 [node name="StaminaBar" type="Node2D" parent="HUD"]
-position = Vector2(8, 172)
+position = Vector2(16, 344)
 script = ExtResource("2_stamina")

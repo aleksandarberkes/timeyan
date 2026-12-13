@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://r8t5e6j3eh6r"
-path="res://.godot/imported/carry_beer.png-90744e254827252a57d7334d93dc4ea5.ctex"
+uid="uid://dklgeapdw6cdw"
+path="res://.godot/imported/food1_up_0.png-4751803c3cb95235c5ea2df3a3c6aab8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/characters/server/carry_beer.png"
-dest_files=["res://.godot/imported/carry_beer.png-90744e254827252a57d7334d93dc4ea5.ctex"]
+source_file="res://assets/art/characters/server/carry/food1_up_0.png"
+dest_files=["res://.godot/imported/food1_up_0.png-4751803c3cb95235c5ea2df3a3c6aab8.ctex"]
 
 [params]
 

@@ -1,10 +1,10 @@
 extends CharacterBody2D
 
 @export_group("Movement")
-## Walking speed in pixels per second (16 px = 1 tile).
-@export var walk_speed := 80.0
+## Walking speed in pixels per second (32 px = 1 tile).
+@export var walk_speed := 160.0
 ## Speed while sprinting, in pixels per second.
-@export var run_speed := 130.0
+@export var run_speed := 260.0
 
 @export_group("Sprint")
 ## How much sprint the waiter has when the bar is full.

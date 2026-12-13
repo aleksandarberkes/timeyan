@@ -18,19 +18,26 @@ Treat every task as a **lesson**. The user builds and Claude teaches:
 Spec Milestone 1 is split into small learning steps:
 
 0. Project and pixel-art settings. **Done.**
-1. Player scene: CharacterBody2D, Sprite2D, feet collision, a movement script with the Input Map and `move_and_slide()`. **Next.**
-2. Bar scene: TileMapLayer floor, walls with collision, the player placed in it.
-3. Walking animation with AnimatedSprite2D.
-4. Furniture as StaticBody2D, Y-sorting, and a bell that rings on E (Area2D and signals).
+1. Player scene: CharacterBody2D, feet collision, movement script with the Input Map and `move_and_slide()`. **Done** (plus Shift sprint with a stamina bar in a HUD `CanvasLayer`).
+2. Bar scene: TileMapLayer floor, walls with collision, the player placed in it. **Done**, rebuilt at 2x from the user's reference photos of a real restaurant (green herringbone tiles, parquet, cement tiles, white brick, street outside).
+3. Walking animation with AnimatedSprite2D. **Done** (`scenes/waiter_frames.tres`, including carry animations not used yet).
+4. Furniture as StaticBody2D, Y-sorting, and a bell that rings on E (Area2D and signals). **Next.**
 
 Update this list as steps are finished.
 
+## Resolution and sizes (2x art)
+
+- Screen 640×360, window 1280×720, integer scaling. One tile is **32 px**; the room is 36×26 tiles with the camera following the waiter (limits 0, 0, 1152, 832).
+- Character frames are **48×64**, feet on the bottom rows, so `AnimatedSprite2D.offset` is `(0, -32)` and the feet collision box is 20×12 at `(0, -6)`.
+- Waiter animations are `idle_`/`walk_` + `down`/`up`/`side`, plus a carry suffix `_food1`, `_food2`, `_drinks1`, `_drinks2` (one or two plates; a tray with one or two drinks, which stays at two when carrying three or four). Side frames face right; set `flip_h` for left.
+- Room layout: back wall rows 0–3 (solid tiles under one big `BackWall` sprite), floor rows 4–20 (parquet in the bar corner, cement tiles elsewhere), front wall row 21 with the entrance at columns 16–17, sidewalk rows 22–24, curb row 25.
+
 ## Art
 
-- `docs/art.py` draws all the art in code. `docs/export_sprites.py` saves the game sprites at real size into `assets/art/`. `docs/img/` holds enlarged copies used only by the PDF.
-- Regenerate with `docs/.venv/bin/python docs/export_sprites.py`. To recreate the Python environment: `python3 -m venv docs/.venv && docs/.venv/bin/pip install pillow pypdf fonttools`.
-- Characters are 18×28 px. The waiter's side frames face right; set `flip_h` for left.
-- Floor and wall tiles don't exist yet; make them for step 2.
+- `docs/art_hd.py` draws the 2x art in code: the waiter and carry poses, `assets/art/tiles/room_tiles.png`, `assets/art/walls/back_wall.png`. `docs/reference/` has previews (`room_hd.png`, `waiter_hd.png`, `room_tiles_labeled.png`).
+- `docs/art.py` is the old 1x art used by the PDF. Customers, items, emotes and props in `assets/art/` still come from it and must be redrawn at 2x in `art_hd.py` before they go into the game.
+- Regenerate everything with `docs/.venv/bin/python docs/export_sprites.py`. To recreate the Python environment: `python3 -m venv docs/.venv && docs/.venv/bin/pip install pillow pypdf fonttools`.
+- The room scene and waiter SpriteFrames were generated from `art_hd.room_layout()` and `TILE_POS`; if those change, the `.tscn`/`.tres` must be regenerated or repainted.
 
 ## Docs
 
